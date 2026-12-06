@@ -37,15 +37,37 @@
   margin-bottom: 2rem;
 }
 
-.section-title {
+.app-main.simplified .section-title {
   font-family: 'Absans', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--text-primary);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.875rem;
+  padding-left: 0;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.625rem;
+}
+
+.app-main.simplified .section-title::before {
+  display: none;
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-family: 'Whois Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .advanced-toggle {
@@ -54,11 +76,16 @@
 }
 
 .toggle-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 40px;
   background: var(--bg-surface);
   color: var(--accent);
   border: 1px solid var(--accent-border);
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
   cursor: pointer;
   font-family: 'Whois Mono', monospace;
   font-size: 0.85rem;
@@ -77,6 +104,9 @@
 }
 
 .quick-help h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--accent);
   margin-bottom: 0.5rem;
 }
@@ -113,22 +143,36 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   margin-bottom: 1rem;
 }
 
 .preview-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: 'Absans', sans-serif;
   font-size: 1.1rem;
-  color: var(--accent-secondary);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.preview-title svg {
+  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .engine-badge {
-  background: var(--accent-secondary-dim);
-  color: var(--accent-secondary);
-  padding: 0.25rem 0.75rem;
-  border-radius: 12px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
   font-family: 'Whois Mono', monospace;
   font-size: 0.75rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .preview-empty {
@@ -170,10 +214,17 @@
 
 .btn-copy, .btn-search {
   flex: 1;
-  padding: 0.75rem;
-  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
   font-family: 'Whois Mono', monospace;
   font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
   transition: all 0.2s;
 }
@@ -187,6 +238,12 @@
 .btn-copy:hover {
   border-color: var(--accent-border);
   background: var(--accent-dim);
+}
+
+.btn-copy.copied {
+  border-color: var(--success);
+  color: var(--success);
+  background: rgba(34, 197, 94, 0.12);
 }
 
 .btn-search {
@@ -248,10 +305,13 @@
 }
 
 .suggestions-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-family: 'Absans', sans-serif;
   font-size: 1.1rem;
   color: var(--accent);
-  margin-bottom: 0.25rem;
+  margin: 0 0 0.25rem;
 }
 
 .suggestions-subtitle {
@@ -283,17 +343,26 @@
   gap: 0.25rem;
   margin-bottom: 1rem;
   border-bottom: 1px solid var(--border-primary);
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.suggestions-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-button {
   background: transparent;
   border: none;
-  padding: 0.5rem 1rem;
+  min-height: 38px;
+  padding: 0.5rem 0.875rem;
   font-family: 'Whois Mono', monospace;
   font-size: 0.75rem;
   color: var(--text-secondary);
   cursor: pointer;
   border-bottom: 2px solid transparent;
+  flex-shrink: 0;
   transition: all 0.2s;
 }
 
@@ -308,6 +377,7 @@
 
 .suggestions-list {
   flex: 1;
+  min-height: 180px;
   overflow-y: auto;
   padding-right: 0.5rem;
 }
@@ -327,9 +397,12 @@
 }
 
 .suggestion-card {
+  display: block;
+  width: 100%;
+  text-align: left;
   background: var(--bg-surface);
   border: 1px solid var(--border-primary);
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 0.75rem;
   margin-bottom: 0.75rem;
   cursor: pointer;
@@ -438,12 +511,29 @@
 }
 
 .suggestions-section {
-  height: 300px;
+  height: auto;
+  min-height: 360px;
+  max-height: 520px;
 }
 
 .right-column {
   display: flex;
   flex-direction: column;
+}
+
+@media (min-width: 1201px) {
+  .right-column {
+    position: sticky;
+    top: 1.5rem;
+    align-self: start;
+  }
+}
+
+.app-container.simplified button:focus-visible,
+.app-container.simplified a:focus-visible,
+.app-container.simplified input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Responsive adjustments */
@@ -453,27 +543,34 @@
   }
 
   .left-column {
-    flex-direction: row;
+    flex-direction: column;
     gap: 1.5rem;
   }
 
   .input-section {
-    flex: 1;
-  }
-
-  .suggestions-section {
-    width: 300px;
     flex: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .left-column {
-    flex-direction: column;
   }
 
   .suggestions-section {
     width: 100%;
-    height: 250px;
+    min-height: 360px;
+    max-height: 460px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-main.simplified {
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .left-panel,
+  .live-preview-panel,
+  .suggestion-system {
+    padding: 1rem;
+  }
+
+  .preview-actions {
+    flex-direction: column;
   }
 }

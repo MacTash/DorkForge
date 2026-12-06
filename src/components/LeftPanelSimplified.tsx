@@ -36,7 +36,10 @@ export function LeftPanelSimplified({ state, onUpdate }: LeftPanelProps) {
       <div className="panel-content">
         {/* Basic Section - Always Visible */}
         <section className="section basic-section">
-          <h3 className="section-title">1️⃣ What are you looking for?</h3>
+          <h3 className="section-title">
+            <span className="step-badge">01</span>
+            What are you looking for?
+          </h3>
 
           <TagInput
             label="Keywords (any of these words)"
@@ -62,7 +65,10 @@ export function LeftPanelSimplified({ state, onUpdate }: LeftPanelProps) {
 
         {/* Location Section */}
         <section className="section location-section">
-          <h3 className="section-title">2️⃣ Where should we look?</h3>
+          <h3 className="section-title">
+            <span className="step-badge">02</span>
+            Where should we look?
+          </h3>
 
           <TagInput
             label="Specific websites (optional)"
@@ -82,7 +88,10 @@ export function LeftPanelSimplified({ state, onUpdate }: LeftPanelProps) {
         {/* Advanced Section - Collapsible */}
         {showAdvanced && (
           <section className="section advanced-section">
-            <h3 className="section-title">🔍 Advanced Filters</h3>
+            <h3 className="section-title">
+              <span className="step-badge">03</span>
+              Advanced Filters
+            </h3>
 
             <TagInput
               label="Words in URL"
@@ -110,21 +119,35 @@ export function LeftPanelSimplified({ state, onUpdate }: LeftPanelProps) {
         {/* Show/Hide Advanced Toggle */}
         <div className="advanced-toggle">
           <button
+            type="button"
             onClick={() => setShowAdvanced(!showAdvanced)}
             className="toggle-button"
+            aria-expanded={showAdvanced}
           >
-            {showAdvanced ? '🔼 Hide Advanced Options' : '🔽 Show Advanced Filters'}
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              {showAdvanced ? (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
+              ) : (
+                <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+              )}
+            </svg>
+            <span>{showAdvanced ? 'Hide Advanced Filters' : 'Show Advanced Filters'}</span>
           </button>
         </div>
 
         {/* Quick Help */}
         <div className="quick-help">
-          <h4>💡 Pro Tips:</h4>
+          <h4>
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Quick Tips</span>
+          </h4>
           <ul>
-            <li>Start simple - just enter keywords</li>
-            <li>Use exact phrases for specific terms</li>
-            <li>Add file types to find documents</li>
-            <li>Use advanced filters to refine results</li>
+            <li>Press Enter or comma to add each tag</li>
+            <li>Use exact phrases for specific multi-word terms</li>
+            <li>Add file types to target specific document formats</li>
+            <li>Use advanced filters to narrow URLs, titles, and content</li>
           </ul>
         </div>
       </div>

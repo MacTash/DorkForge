@@ -881,7 +881,7 @@ body {
 }
 
 .status-message {
-  font-size: 20px;
+  font-size: 13px;
   font-family: var(--font-mono);
   color: var(--text-secondary);
   white-space: nowrap;
@@ -916,6 +916,28 @@ body {
   background: var(--accent);
   color: var(--bg-primary);
   transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .app-header {
+    height: auto;
+    min-height: 56px;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .status-bar {
+    height: auto;
+    min-height: 44px;
+    padding: 8px 16px;
+    gap: 12px;
+  }
+
+  .status-divider,
+  .status-message {
+    display: none;
+  }
 }
 
 /* ============================================================================

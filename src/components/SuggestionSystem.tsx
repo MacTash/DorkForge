@@ -65,13 +65,23 @@ export function SuggestionSystem({ onApplySuggestion }: SuggestionSystemProps) {
   return (
     <div className="suggestion-system">
       <div className="suggestions-header">
-        <h3 className="suggestions-title">⚡ Quick Start</h3>
-        <p className="suggestions-subtitle">Choose a template or get suggestions</p>
+        <div className="suggestions-header-top">
+          <div>
+            <h3 className="suggestions-title">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>Quick Start</span>
+            </h3>
+            <p className="suggestions-subtitle">Choose a template or get suggestions</p>
+          </div>
+        </div>
 
         <div className="suggestions-search">
           <input
             type="text"
             placeholder="Search suggestions..."
+            aria-label="Search suggestions"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             className="search-input"
@@ -122,27 +132,28 @@ export function SuggestionSystem({ onApplySuggestion }: SuggestionSystemProps) {
           return (
             <div key={category} className="suggestion-category">
               <h4 className="category-title">
-                {category === 'templates' ? '🎯 Query Templates' : ''}
-                {category === 'filetypes' ? '📁 File Type Groups' : ''}
-                {category === 'keywords' ? '🔑 Keyword Groups' : ''}
-                {category === 'exclusions' ? '❌ Common Exclusions' : ''}
+                {category === 'templates' ? 'Query Templates' : ''}
+                {category === 'filetypes' ? 'File Type Groups' : ''}
+                {category === 'keywords' ? 'Keyword Groups' : ''}
+                {category === 'exclusions' ? 'Common Exclusions' : ''}
               </h4>
 
               {suggestions.map(suggestion => (
-                <div
+                <button
+                  type="button"
                   key={suggestion.id}
                   className="suggestion-card"
                   onClick={suggestion.action}
                 >
                   <div className="suggestion-header">
                     <h5 className="suggestion-title">{suggestion.title}</h5>
-                    <span className="apply-badge">⚡ Apply</span>
+                    <span className="apply-badge">Apply</span>
                   </div>
                   <p className="suggestion-description">{suggestion.description}</p>
                   <div className="suggestion-preview">
                     <code>{suggestion.preview}</code>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           );
@@ -156,7 +167,7 @@ export function SuggestionSystem({ onApplySuggestion }: SuggestionSystemProps) {
       </div>
 
       <div className="suggestions-footer">
-        <p>💡 Tip: Click any suggestion to apply it to your query</p>
+        <p>Click any suggestion to apply it to your query</p>
       </div>
     </div>
   );
