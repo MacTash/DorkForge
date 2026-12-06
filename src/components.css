@@ -163,18 +163,6 @@
   flex-shrink: 0;
 }
 
-.engine-badge {
-  background: var(--accent-dim);
-  color: var(--accent);
-  border: 1px solid var(--accent-border);
-  padding: 0.3rem 0.75rem;
-  border-radius: 6px;
-  font-family: 'Whois Mono', monospace;
-  font-size: 0.75rem;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
 .preview-empty {
   flex: 1;
   display: flex;

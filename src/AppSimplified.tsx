@@ -5,7 +5,7 @@
 
 import './index.css';
 import { useState, useMemo, useCallback } from 'react';
-import type { RenderEngine, RootNode, QueryNode } from './lib/ast';
+import type { RootNode, QueryNode } from './lib/ast';
 import {
   createRootNode,
   createPhraseNode,
@@ -43,7 +43,6 @@ function toStrings(data: SuggestionData): string[] {
 function AppSimplified() {
   const [state, setState] = useState<DorkFormState>(INITIAL_STATE);
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [engine, setEngine] = useState<RenderEngine>('google');
 
   // Build AST from form state with canonical ordering
   const ast = useMemo((): RootNode => {
@@ -153,17 +152,6 @@ function AppSimplified() {
         </div>
 
         <div className="header-controls">
-          <div className="engine-selector" aria-label="Search engine">
-            {(['google', 'bing', 'duckduckgo'] as const).map((candidate) => (
-              <button
-                key={candidate}
-                onClick={() => setEngine(candidate)}
-                className={`engine-btn ${engine === candidate ? 'active' : ''}`}
-              >
-                {candidate === 'duckduckgo' ? 'DDG' : candidate.toUpperCase()}
-              </button>
-            ))}
-          </div>
           {/* Clear Button */}
           <button onClick={handleClear} className="btn-clear">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -189,7 +177,7 @@ function AppSimplified() {
 
         {/* Right Side - Live Preview */}
         <div className="right-column">
-          <LiveQueryPreview ast={ast} engine={engine} />
+          <LiveQueryPreview ast={ast} />
         </div>
       </main>
 

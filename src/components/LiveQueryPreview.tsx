@@ -9,15 +9,14 @@ import { DorkCompiler } from '../lib/compiler';
 
 interface LiveQueryPreviewProps {
   ast: RootNode;
-  engine: 'google' | 'bing' | 'duckduckgo';
 }
 
-export function LiveQueryPreview({ ast, engine }: LiveQueryPreviewProps) {
+export function LiveQueryPreview({ ast }: LiveQueryPreviewProps) {
   const [copied, setCopied] = useState(false);
 
   const compiler = useMemo(() =>
-    new DorkCompiler({ engine, canonicalOrdering: true }),
-    [engine]
+    new DorkCompiler({ engine: 'google', canonicalOrdering: true }),
+    []
   );
 
   const compiled = useMemo(() => compiler.compile(ast), [compiler, ast]);
@@ -29,10 +28,6 @@ export function LiveQueryPreview({ ast, engine }: LiveQueryPreviewProps) {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const engineLabel = engine === 'duckduckgo'
-    ? 'DuckDuckGo'
-    : engine.charAt(0).toUpperCase() + engine.slice(1);
-
   return (
     <div className="live-preview-panel">
       <div className="preview-header">
@@ -42,9 +37,6 @@ export function LiveQueryPreview({ ast, engine }: LiveQueryPreviewProps) {
           </svg>
           <span>Your Search Query</span>
         </h3>
-        <div className="engine-badge">
-          Target Engine: <strong>{engine.toUpperCase()}</strong>
-        </div>
       </div>
 
       {ast.children.length === 0 ? (
@@ -88,7 +80,7 @@ export function LiveQueryPreview({ ast, engine }: LiveQueryPreviewProps) {
               <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
-              <span>Search on {engineLabel}</span>
+              <span>Search</span>
             </a>
           </div>
 
