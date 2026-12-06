@@ -17,11 +17,11 @@ import {
   createNotNode,
   createTermNode,
 } from './lib/ast';
-import { DorkCompiler, analyzeQuery } from './lib/compiler';
 
 import { LeftPanelSimplified, type DorkFormState } from './components/LeftPanelSimplified';
 import { LiveQueryPreview } from './components/LiveQueryPreview';
 import { SuggestionSystem } from './components/SuggestionSystem';
+import type { SuggestionData } from './data/suggestions';
 import { BottomPanel } from './components/BottomPanel';
 import { SuggestionsPanel } from './components/SuggestionsPanel';
 
@@ -36,10 +36,14 @@ const INITIAL_STATE: DorkFormState = {
   inText: [],
 };
 
+function toStrings(data: SuggestionData): string[] {
+  return Array.isArray(data) ? data : typeof data === 'string' ? [data] : [];
+}
+
 function AppSimplified() {
   const [state, setState] = useState<DorkFormState>(INITIAL_STATE);
-  const [engine, setEngine] = useState<RenderEngine>('google');
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [engine, setEngine] = useState<RenderEngine>('google');
 
   // Build AST from form state with canonical ordering
   const ast = useMemo((): RootNode => {
@@ -86,27 +90,6 @@ function AppSimplified() {
     return createRootNode(children);
   }, [state]);
 
-  // Compile with canonical ordering
-  const compiler = useMemo(() =>
-    new DorkCompiler({
-      engine,
-      canonicalOrdering: true,
-    }),
-    [engine]
-  );
-
-  const compiledQuery = useMemo(() => compiler.compile(ast), [compiler, ast]);
-
-  // Compile for all engines
-  const allQueries = useMemo(() => ({
-    google: new DorkCompiler({ engine: 'google', canonicalOrdering: true }).compile(ast),
-    bing: new DorkCompiler({ engine: 'bing', canonicalOrdering: true }).compile(ast),
-    duckduckgo: new DorkCompiler({ engine: 'duckduckgo', canonicalOrdering: true }).compile(ast),
-  }), [ast]);
-
-  // Analyze and lint
-  const analysis = useMemo(() => analyzeQuery(ast), [ast]);
-
   // Update handler for form state
   const handleUpdate = useCallback(<K extends keyof DorkFormState>(
     key: K,
@@ -121,41 +104,42 @@ function AppSimplified() {
   }, []);
 
   // Handle suggestion application
-  const handleApplySuggestion = useCallback((type: string, data: any) => {
+  const handleApplySuggestion = useCallback((type: string, data: SuggestionData) => {
     if (type === 'template') {
+      const template = typeof data === 'object' && !Array.isArray(data) ? data : {};
       // Apply a full template
       setState(prev => ({
         ...prev,
-        broadTerms: data.broadTerms || prev.broadTerms,
-        exactTerms: data.exactTerms || prev.exactTerms,
-        fileTypes: data.fileTypes || prev.fileTypes,
-        inTitle: data.inTitle || prev.inTitle,
-        inUrl: data.inUrl || prev.inUrl,
-        inText: data.inText || prev.inText,
+        broadTerms: template.broadTerms || prev.broadTerms,
+        exactTerms: template.exactTerms || prev.exactTerms,
+        fileTypes: template.fileTypes || prev.fileTypes,
+        inTitle: template.inTitle || prev.inTitle,
+        inUrl: template.inUrl || prev.inUrl,
+        inText: template.inText || prev.inText,
       }));
     } else if (type === 'filetypes') {
       // Add file types
       setState(prev => ({
         ...prev,
-        fileTypes: Array.isArray(data) ? data : [data]
+        fileTypes: toStrings(data)
       }));
     } else if (type === 'keywords') {
       // Add keywords
       setState(prev => ({
         ...prev,
-        broadTerms: Array.isArray(data) ? data : [data]
+        broadTerms: toStrings(data)
       }));
     } else if (type === 'exclusion' || type === 'exclusions') {
       // Add exclusions
       setState(prev => ({
         ...prev,
-        excludeTerms: Array.isArray(data) ? data : [data]
+        excludeTerms: toStrings(data)
       }));
     }
   }, []);
 
   return (
-    <div className="app-container">
+    <div className="app-container simplified">
       {/* HEADER */}
       <header className="app-header">
         <div className="header-brand">
@@ -169,22 +153,17 @@ function AppSimplified() {
         </div>
 
         <div className="header-controls">
-          {/* Engine Selector */}
-          <div className="engine-group">
-            <span className="engine-label">TARGET ENGINE</span>
-            <div className="engine-selector">
-              {(['google', 'bing', 'duckduckgo'] as RenderEngine[]).map((e) => (
-                <button
-                  key={e}
-                  onClick={() => setEngine(e)}
-                  className={`engine-btn ${engine === e ? 'active' : ''}`}
-                >
-                  {e.toUpperCase()}
-                </button>
-              ))}
-            </div>
+          <div className="engine-selector" aria-label="Search engine">
+            {(['google', 'bing', 'duckduckgo'] as const).map((candidate) => (
+              <button
+                key={candidate}
+                onClick={() => setEngine(candidate)}
+                className={`engine-btn ${engine === candidate ? 'active' : ''}`}
+              >
+                {candidate === 'duckduckgo' ? 'DDG' : candidate.toUpperCase()}
+              </button>
+            ))}
           </div>
-
           {/* Clear Button */}
           <button onClick={handleClear} className="btn-clear">
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

@@ -401,11 +401,29 @@
 /* ============================================================================
    Simplified Layout
    ============================================================================ */
+.app-container.simplified {
+  height: auto;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
 .app-main.simplified {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
   padding: 1.5rem;
+  overflow: visible;
+}
+
+.app-main.simplified .left-panel {
+  height: auto;
+  overflow: visible;
+}
+
+.app-main.simplified .left-panel .panel-content {
+  overflow-y: visible;
 }
 
 .left-column {
