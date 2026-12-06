@@ -68,7 +68,7 @@ export function SuggestionSystem({ onApplySuggestion }: SuggestionSystemProps) {
         <div className="suggestions-header-top">
           <div>
             <h3 className="suggestions-title">
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
               <span>Quick Start</span>

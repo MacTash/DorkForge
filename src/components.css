@@ -301,6 +301,7 @@
 }
 
 .suggestions-header {
+  flex-shrink: 0;
   margin-bottom: 1rem;
 }
 
@@ -345,6 +346,7 @@
   border-bottom: 1px solid var(--border-primary);
   overflow-x: auto;
   white-space: nowrap;
+  flex-shrink: 0;
   scrollbar-width: none;
 }
 
@@ -462,6 +464,7 @@
 }
 
 .suggestions-footer {
+  flex-shrink: 0;
   margin-top: auto;
   padding-top: 1rem;
   border-top: 1px solid var(--border-primary);

@@ -124,7 +124,7 @@ export function LeftPanelSimplified({ state, onUpdate }: LeftPanelProps) {
             className="toggle-button"
             aria-expanded={showAdvanced}
           >
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               {showAdvanced ? (
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" />
               ) : (
@@ -138,7 +138,7 @@ export function LeftPanelSimplified({ state, onUpdate }: LeftPanelProps) {
         {/* Quick Help */}
         <div className="quick-help">
           <h4>
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span>Quick Tips</span>

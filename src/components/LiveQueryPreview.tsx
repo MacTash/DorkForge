@@ -37,7 +37,7 @@ export function LiveQueryPreview({ ast, engine }: LiveQueryPreviewProps) {
     <div className="live-preview-panel">
       <div className="preview-header">
         <h3 className="preview-title">
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <span>Your Search Query</span>
@@ -69,7 +69,7 @@ export function LiveQueryPreview({ ast, engine }: LiveQueryPreviewProps) {
               className={`btn-copy ${copied ? 'copied' : ''}`}
               title="Copy to clipboard"
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 {copied ? (
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 ) : (
@@ -85,7 +85,7 @@ export function LiveQueryPreview({ ast, engine }: LiveQueryPreviewProps) {
               rel="noopener noreferrer"
               className="btn-search"
             >
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
               </svg>
               <span>Search on {engineLabel}</span>
@@ -112,7 +112,7 @@ export function LiveQueryPreview({ ast, engine }: LiveQueryPreviewProps) {
             <div className="query-warnings">
               {compiled.warnings.map((warning, index) => (
                 <div key={index} className="warning-item">
-                  <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                   </svg>
                   <span>{warning}</span>
