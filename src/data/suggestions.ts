@@ -10,9 +10,18 @@ export interface Suggestion {
   category: string;
   preview: string;
   actionType: string;
-  actionData: any;
+  actionData: SuggestionData;
   action?: () => void;  // Optional action function added at runtime
 }
+
+export type SuggestionData = string | string[] | {
+  broadTerms?: string[];
+  exactTerms?: string[];
+  fileTypes?: string[];
+  inTitle?: string[];
+  inUrl?: string[];
+  inText?: string[];
+};
 
 // ============================================================================
 // Query Templates
@@ -214,4 +223,3 @@ export function getAllSuggestions(): Suggestion[] {
     ...KEYWORD_SUGGESTIONS
   ];
 }
-

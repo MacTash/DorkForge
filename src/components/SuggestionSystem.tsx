@@ -9,11 +9,12 @@ import {
   FILE_TYPE_SUGGESTIONS,
   EXCLUSION_SUGGESTIONS,
   KEYWORD_SUGGESTIONS,
-  type Suggestion
+  type Suggestion,
+  type SuggestionData,
 } from '../data/suggestions';
 
 interface SuggestionSystemProps {
-  onApplySuggestion: (suggestionType: string, data: any) => void;
+  onApplySuggestion: (suggestionType: string, data: SuggestionData) => void;
 }
 
 export function SuggestionSystem({ onApplySuggestion }: SuggestionSystemProps) {
